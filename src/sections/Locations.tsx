@@ -1,5 +1,6 @@
 import { Button } from "../components/Button";
 import { assets } from "../assets";
+import { TextLiftHover } from "../components/fancy/TextLiftHover";
 
 const clinicRoom = assets.clinic.phynRoom01;
 
@@ -27,9 +28,12 @@ export const Locations = () => (
           <p className="editorial-label mb-3 text-muted">
             Consulta presencial · Aguascalientes
           </p>
-          <h2 id="locations-heading" className="editorial-heading max-w-2xl">
-            Dónde encontrarme
-          </h2>
+          <TextLiftHover
+            as="h2"
+            id="locations-heading"
+            className="editorial-heading max-w-2xl"
+            label="Dónde encontrarme"
+          />
         </div>
         <p className="max-w-lg text-base leading-relaxed text-accent md:justify-self-end">
           Te recibo en PHYN, en la zona norte de la ciudad. Aquí puedes revisar
@@ -41,9 +45,12 @@ export const Locations = () => (
         <div className="grid gap-7 border-b border-light pb-7 md:grid-cols-12 md:gap-10 md:pb-9">
           <div className="md:col-span-5">
             <p className="editorial-label text-muted">{clinic.zone}</p>
-            <h3 id="phyn-heading" className="mt-2 font-display text-4xl">
-              {clinic.name}
-            </h3>
+            <TextLiftHover
+              as="h3"
+              id="phyn-heading"
+              className="mt-2 font-display text-4xl"
+              label={clinic.name}
+            />
             <p className="mt-2 max-w-sm leading-relaxed text-accent">
               {clinic.description}
             </p>
@@ -58,7 +65,9 @@ export const Locations = () => (
             </div>
             <div className="border-t border-light pt-3">
               <p className="editorial-label text-muted">Horario de atención</p>
-              <p className="mt-2 leading-relaxed text-primary">{clinic.hours}</p>
+              <p className="mt-2 leading-relaxed text-primary">
+                {clinic.hours}
+              </p>
             </div>
           </div>
         </div>

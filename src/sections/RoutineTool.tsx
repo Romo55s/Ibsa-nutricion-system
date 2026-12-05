@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "../components/Button";
+import { TextLiftHover } from "../components/fancy/TextLiftHover";
 import { RoutinePlanPreview } from "./RoutinePlanPreview";
 
 const steps = [
@@ -18,12 +19,19 @@ const steps = [
 ];
 
 export const RoutineTool = () => (
-  <section id="crea-tu-rutina" className="editorial-section scroll-mt-20 bg-primary text-white">
+  <section
+    id="crea-tu-rutina"
+    className="editorial-section scroll-mt-20 bg-primary text-white"
+  >
     <div className="editorial-container">
       <div className="grid items-center gap-8 lg:grid-cols-[5fr_6fr] lg:gap-16">
         <div>
           <p className="editorial-label mb-4 text-light">Planifica tu semana</p>
-          <h2 className="editorial-heading max-w-lg">Crea tu rutina con nuestra herramienta</h2>
+          <TextLiftHover
+            as="h2"
+            className="editorial-heading max-w-lg"
+            label="Crea tu rutina con nuestra herramienta"
+          />
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-light">
             Diseña tu plan de lunes a domingo, con calentamiento, trabajo
             principal y export a PDF. Sin cuentas: se guarda en tu navegador.
@@ -32,7 +40,10 @@ export const RoutineTool = () => (
             <Button to="/rutinas/nueva" variant="white" className="px-6 py-3">
               Crear mi rutina
             </Button>
-            <Link to="/rutinas" className="editorial-link inline-flex min-h-11 items-center text-white">
+            <Link
+              to="/rutinas"
+              className="editorial-link inline-flex min-h-11 items-center text-white"
+            >
               Ver mis rutinas
             </Link>
           </div>
@@ -49,7 +60,9 @@ export const RoutineTool = () => (
         {steps.map((step, index) => (
           <li className="border-t border-white/30 pt-4" key={step.title}>
             <h3 className="flex items-baseline gap-3 text-lg font-semibold">
-              <span className="font-mono text-sm text-light">{String(index + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-sm text-light">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               {step.title}
             </h3>
             <p className="mt-2 leading-relaxed text-light">{step.text}</p>

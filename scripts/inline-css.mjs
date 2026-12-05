@@ -6,9 +6,11 @@ const stylesheetFiles = new Set();
 const manifestPath = resolve(outputDir, ".vite/manifest.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 
-const homeEntryKey = Object.keys(manifest).find((key) =>
-  key.endsWith("src/pages/Home.tsx")
-);
+const homeEntryKey =
+  Object.keys(manifest).find((key) => key.endsWith("src/pages/Home.tsx")) ??
+  Object.keys(manifest).find(
+    (key) => manifest[key].name === "Home" && manifest[key].isDynamicEntry
+  );
 
 if (!homeEntryKey) {
   throw new Error("Unable to find the home page entry in the Vite manifest.");

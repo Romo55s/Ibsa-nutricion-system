@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { assets } from "../assets";
+import { TextLiftHover } from "../components/fancy/TextLiftHover";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,9 +58,11 @@ export const About = () => {
           <p className="editorial-label mb-4 text-muted">
             Mariana Ibarra Santos
           </p>
-          <h2 className="editorial-heading max-w-lg">
-            Más que una dieta, un estilo de vida.
-          </h2>
+          <TextLiftHover
+            as="h2"
+            className="editorial-heading max-w-lg"
+            label="Más que una dieta, un estilo de vida."
+          />
           <div className="mt-6 max-w-prose space-y-4 leading-relaxed text-accent lg:text-lg">
             <p>
               En mi adolescencia, la delgadez me acomplejaba. Evitaba usar

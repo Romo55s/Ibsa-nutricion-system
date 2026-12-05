@@ -1,3 +1,5 @@
+import { LetterSwapHover } from "../components/fancy/LetterSwapHover";
+
 const benefits = [
   {
     title: "Masa muscular",
@@ -18,11 +20,16 @@ const benefits = [
 ];
 
 export const Benefits = () => (
-  <section id="beneficios" className="editorial-section scroll-mt-20 border-y border-light bg-mist">
+  <section
+    id="beneficios"
+    className="editorial-section scroll-mt-20 border-y border-light bg-mist"
+  >
     <div className="editorial-container">
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-20">
         <div>
-          <p className="editorial-label mb-4 text-muted">Nutrición clínica y deportiva</p>
+          <p className="editorial-label mb-4 text-muted">
+            Nutrición clínica y deportiva
+          </p>
           <blockquote className="max-w-2xl font-display text-[clamp(2.25rem,4.8vw,4.5rem)] leading-[1.06] tracking-tight">
             “No es comer menos, es comer mejor.”
           </blockquote>
@@ -33,11 +40,19 @@ export const Benefits = () => (
           sostenibles, sin dejar de disfrutar tu vida social.
         </p>
       </div>
-      <h2 className="editorial-heading mb-6 mt-12 sm:mt-16">Resultados reales</h2>
+      <LetterSwapHover
+        as="h2"
+        className="editorial-heading mb-6 mt-12 sm:mt-16"
+        label="Resultados reales"
+      />
       <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map((benefit) => (
           <div key={benefit.title} className="border-t border-muted/50 py-5">
-            <h3 className="mb-3 font-display text-[1.65rem] leading-tight">{benefit.title}</h3>
+            <LetterSwapHover
+              as="h3"
+              className="mb-3 font-display text-[1.65rem] leading-tight"
+              label={benefit.title}
+            />
             <p className="leading-relaxed text-accent">{benefit.text}</p>
           </div>
         ))}
