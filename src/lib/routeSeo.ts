@@ -122,6 +122,7 @@ export const applyRouteSeo = (seo: RouteSeo) => {
         "@type": "ListItem",
         position: 2,
         name: seo.breadcrumbName,
+        item: seo.canonical,
       },
     ],
   });

@@ -22,6 +22,22 @@ const pages = [
     canonical: "https://www.ibsa-nutricion.com/guia-desayunos-pre-entreno",
     breadcrumbName: "Desayunos pre-entreno",
   },
+  {
+    path: "rutinas",
+    title: "Mis rutinas | IBSA Nutrición",
+    description:
+      "Organiza tus rutinas de entrenamiento en este navegador.",
+    canonical: "https://www.ibsa-nutricion.com/rutinas",
+    robots: "noindex, follow",
+  },
+  {
+    path: "rutinas/nueva",
+    title: "Nueva rutina | IBSA Nutrición",
+    description:
+      "Crea y guarda una rutina de entrenamiento en este navegador.",
+    canonical: "https://www.ibsa-nutricion.com/rutinas/nueva",
+    robots: "noindex, follow",
+  },
 ];
 
 const escapeAttribute = (value) =>
@@ -50,6 +66,7 @@ for (const page of pages) {
     `<title>${page.title}</title>`
   );
   html = replaceMeta(html, "name", "description", page.description);
+  if (page.robots) html = replaceMeta(html, "name", "robots", page.robots);
   html = replaceMeta(html, "property", "og:title", page.title);
   html = replaceMeta(html, "property", "og:description", page.description);
   html = replaceMeta(html, "property", "og:url", page.canonical);
@@ -62,25 +79,28 @@ for (const page of pages) {
     ? html.replace(canonicalPattern, canonicalTag)
     : html.replace("</head>", `  ${canonicalTag}\n  </head>`);
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Inicio",
-        item: "https://www.ibsa-nutricion.com/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: page.breadcrumbName,
-      },
-    ],
-  };
-  const breadcrumbTag = `<script type="application/ld+json" id="route-breadcrumb-schema">${JSON.stringify(breadcrumbSchema)}</script>`;
-  html = html.replace("</head>", `  ${breadcrumbTag}\n  </head>`);
+  if (page.breadcrumbName) {
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: "https://www.ibsa-nutricion.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: page.breadcrumbName,
+          item: page.canonical,
+        },
+      ],
+    };
+    const breadcrumbTag = `<script type="application/ld+json" id="route-breadcrumb-schema">${JSON.stringify(breadcrumbSchema)}</script>`;
+    html = html.replace("</head>", `  ${breadcrumbTag}\n  </head>`);
+  }
 
   const destination = join(outputDir, page.path, "index.html");
   await mkdir(dirname(destination), { recursive: true });
