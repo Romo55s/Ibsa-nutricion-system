@@ -6,10 +6,12 @@ const clinicRoom = assets.clinic.phynRoom01;
 
 const clinic = {
   name: "PHYN",
-  zone: "Zona norte · Aguascalientes",
   description: "Clínica de Fisioterapia y Nutrición Integral",
-  address:
-    "Av. Independencia 1860, Jardines de la Concepción II, 20120 Aguascalientes, Ags.",
+  address: {
+    street: "Av. Independencia 1860",
+    neighborhood: "Jardines de la Concepción II",
+    city: "20120 Aguascalientes, Ags.",
+  },
   hours: "Lunes a viernes · 9:00 a. m. – 7:00 p. m.",
   directions: "https://maps.app.goo.gl/ZEK3HJoQ9CEmrpAc9",
   mapTitle: "Ubicación de Phyn Clinic en Google Maps",
@@ -33,8 +35,8 @@ export const Locations = () => (
           />
         </div>
         <p className="max-w-lg text-base leading-relaxed text-accent md:justify-self-end">
-          Te recibo en PHYN, en la zona norte de la ciudad. Aquí puedes revisar
-          la dirección, el horario y el mapa antes de tu visita.
+          PHYN está en la zona norte de Aguascalientes. Encuentra aquí la
+          dirección, el horario y el mapa para planear tu visita.
         </p>
       </header>
 
@@ -52,18 +54,56 @@ export const Locations = () => (
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 md:col-span-7 md:gap-8">
-            <div className="border-t border-light pt-3">
-              <p className="editorial-label text-muted">Dirección</p>
-              <address className="mt-2 max-w-sm not-italic leading-relaxed text-primary">
-                {clinic.address}
+          <div className="grid gap-4 sm:grid-cols-2 md:col-span-7 md:gap-8">
+            <div className="flex min-h-full items-start gap-4 border border-light bg-white p-5 sm:p-6">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-mist text-accent">
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </span>
+              <address className="not-italic leading-relaxed text-primary">
+                <span className="block font-semibold">
+                  {clinic.address.street}
+                </span>
+                <span className="block text-accent">
+                  {clinic.address.neighborhood}
+                </span>
+                <span className="block text-accent">{clinic.address.city}</span>
               </address>
             </div>
-            <div className="border-t border-light pt-3">
-              <p className="editorial-label text-muted">Horario de atención</p>
-              <p className="mt-2 leading-relaxed text-primary">
-                {clinic.hours}
-              </p>
+            <div className="flex min-h-full items-start gap-4 border border-light bg-white p-5 sm:p-6">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-mist text-accent">
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <div>
+                <p className="text-lg font-semibold leading-relaxed text-primary">
+                  {clinic.hours}
+                </p>
+              </div>
             </div>
           </div>
         </div>
