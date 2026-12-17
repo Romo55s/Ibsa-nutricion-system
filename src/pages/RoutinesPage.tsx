@@ -61,9 +61,6 @@ export const RoutinesPage = () => {
       <main id="main-content" tabIndex={-1} className="editorial-container pb-20 pt-28 lg:pt-36">
         <div className="mb-8 flex flex-col items-start gap-5 border-b border-primary pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="editorial-label mb-3 text-muted">
-              Entrenamiento
-            </p>
             <h1 ref={headingRef} tabIndex={-1} className="editorial-heading break-words focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
               Mis rutinas
             </h1>
