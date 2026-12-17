@@ -27,9 +27,6 @@ export const Benefits = () => (
     <div className="editorial-container">
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-20">
         <div>
-          <p className="editorial-label mb-4 text-muted">
-            Nutrición clínica y deportiva
-          </p>
           <blockquote className="max-w-2xl font-display text-[clamp(2.25rem,4.8vw,4.5rem)] leading-[1.06] tracking-tight">
             “No es comer menos, es comer mejor.”
           </blockquote>

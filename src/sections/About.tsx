@@ -55,9 +55,6 @@ export const About = () => {
           className="mx-auto aspect-[4/5] w-full max-w-md bg-mist object-cover"
         />
         <div>
-          <p className="editorial-label mb-4 text-muted">
-            Mariana Ibarra Santos
-          </p>
           <TextLiftHover
             as="h2"
             className="editorial-heading max-w-lg"

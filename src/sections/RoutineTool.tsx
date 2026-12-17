@@ -26,7 +26,6 @@ export const RoutineTool = () => (
     <div className="editorial-container">
       <div className="grid items-center gap-8 lg:grid-cols-[5fr_6fr] lg:gap-16">
         <div>
-          <p className="editorial-label mb-4 text-light">Planifica tu semana</p>
           <TextLiftHover
             as="h2"
             className="editorial-heading max-w-lg"

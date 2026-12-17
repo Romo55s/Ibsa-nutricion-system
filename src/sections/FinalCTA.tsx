@@ -47,12 +47,9 @@ export const FinalCTA = () => (
           />
         </figure>
         <div className="max-w-2xl py-2 sm:py-0">
-          <p className="editorial-label text-light">
-            Una consulta para empezar
-          </p>
           <TextLiftHover
             as="h2"
-            className="editorial-heading mt-4 max-w-xl text-white"
+            className="editorial-heading max-w-xl text-white"
             label="Un plan empieza por entenderte."
           />
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-light">

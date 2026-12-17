@@ -25,9 +25,6 @@ export const Locations = () => (
     <div className="editorial-container">
       <header className="mb-9 grid gap-4 border-b border-primary pb-7 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-end md:gap-10 md:pb-9">
         <div>
-          <p className="editorial-label mb-3 text-muted">
-            Consulta presencial · Aguascalientes
-          </p>
           <TextLiftHover
             as="h2"
             id="locations-heading"
@@ -44,7 +41,6 @@ export const Locations = () => (
       <article aria-labelledby="phyn-heading">
         <div className="grid gap-7 border-b border-light pb-7 md:grid-cols-12 md:gap-10 md:pb-9">
           <div className="md:col-span-5">
-            <p className="editorial-label text-muted">{clinic.zone}</p>
             <TextLiftHover
               as="h3"
               id="phyn-heading"
